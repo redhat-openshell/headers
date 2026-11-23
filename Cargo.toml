@@ -21,7 +21,13 @@ headers-core = { version = "0.3", path = "./headers-core" }
 base64 = "0.22"
 bytes = "1"
 mime = "0.3.14"
-sha1 = "0.10"
+# Pinned to the same `0.11` generation used throughout the other OpenShell
+# forks (axum, tungstenite, russh, ssh-key, ml-kem) -- unifying on one sha1
+# instance everywhere is what resolves cargo-fips-check's bare-name sha1
+# ambiguity (RHOAIENG-97009). No source change needed: sec_websocket_accept's
+# `Sha1::default()/.update()/.finalize()` usage is the same `digest::Digest`
+# pattern in both generations.
+sha1 = "0.11"
 httpdate = "1"
 
 [features]
